@@ -183,12 +183,15 @@ const PLANES = [
 /* ========================================================= */
 const $ = id => document.getElementById(id);
 const enlaceIG = "https://ig.me/m/" + CONTACTO.instagram;
+const enlaceWA = texto => CONTACTO.whatsapp ? "https://wa.me/" + CONTACTO.whatsapp + "?text=" + encodeURIComponent(texto) : enlaceIG;
+const pedido = p => "Hola, quiero el plan " + p.nombre + (p.unidad.includes("desde") ? " (desde " + p.precio + ")." : " de " + p.precio + ".");
 $("lista-planes").innerHTML = PLANES.map(p => `<article class="plan${p.destacado ? " top" : ""}">${p.destacado ? `<em>${p.destacado}</em>` : ""}
   <h3>${p.nombre}</h3><p class="para">${p.para}</p><p class="oferta"><b>Lanzamiento</b><s>${p.antes}</s><span>precio regular</span></p><div class="precio"><span class="num">${p.precio}</span><span>${p.unidad}</span></div>
   <ul>${p.incluye.map(i => `<li>${i}</li>`).join("")}</ul>
-  <a class="pildora ${p.destacado ? "" : "clara"}" href="${enlaceIG}" target="_blank" rel="noopener">Quiero este plan</a></article>`).join("");
-$("botones-contacto").innerHTML = `<a class="pildora" href="${enlaceIG}" target="_blank" rel="noopener">Escribir por Instagram</a>` +
-  (CONTACTO.whatsapp ? `<a class="pildora clara" href="https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent("Hola, quiero una DEMO para mi negocio.")}" target="_blank" rel="noopener">Escribir por WhatsApp</a>` : "") +
+  <a class="pildora ${p.destacado ? "" : "clara"}" href="${enlaceWA(pedido(p))}" target="_blank" rel="noopener">Quiero este plan</a></article>`).join("");
+$("botones-contacto").innerHTML =
+  (CONTACTO.whatsapp ? `<a class="pildora" href="${enlaceWA("Hola, quiero una DEMO para mi negocio.")}" target="_blank" rel="noopener">Escribir por WhatsApp</a>` : "") +
+  `<a class="pildora ${CONTACTO.whatsapp ? "clara" : ""}" href="${enlaceIG}" target="_blank" rel="noopener">Escribir por Instagram</a>` +
   `<a class="pildora fina" href="https://instagram.com/${CONTACTO.instagram}" target="_blank" rel="noopener">@${CONTACTO.instagram}</a>`;
 $("pie-ig").textContent = "@" + CONTACTO.instagram;
 
