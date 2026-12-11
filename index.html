@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexo Digital · Páginas web, tiendas online y sistemas</title>
+<meta name="claude:search" content="Página de presentación de Nexo Digital, que hace páginas web, tiendas online y sistemas de ventas para negocios. Tiene un teléfono en 3D que se gira con el dedo y cambia de pantalla al deslizar, los tres planes con precios de referencia, los pasos para pedir una demostración gratis y preguntas frecuentes. Es una landing page oscura, en español, con acento naranja.">
+<meta name="description" content="Nexo Digital: páginas web, tiendas online y sistemas de ventas para negocios. Pide tu demo gratis.">
+<meta name="theme-color" content="#070b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#070b14;--tinta:#f2f4f8;--suave:#9aa6ba;--linea:rgba(255,255,255,.1);--naranja:#ff6a2b;--azul:#7cc0ff;--tarjeta:rgba(14,19,31,.84)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fondo);scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--tinta);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;overflow-x:hidden}
+a{color:inherit} button{font:inherit;color:inherit;cursor:pointer} :focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+h1,h2,h3,.num{font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.04}
+.pildora{display:inline-block;border:0;border-radius:999px;background:var(--naranja);color:#fff;font-weight:600;font-size:14.5px;padding:13px 22px;text-decoration:none;white-space:nowrap}
+.pildora.clara{background:var(--tinta);color:#0a0d14} .pildora.fina{background:transparent;color:var(--tinta);border:1px solid var(--linea)}
+.ancho{max-width:1080px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:40;height:60px}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,20,.94),rgba(7,11,20,0));pointer-events:none}
+header .ancho{position:relative;height:100%;display:flex;align-items:center;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:700;font-size:15px;text-decoration:none}
+.marca svg{width:44px;height:27px}
+header .pildora{padding:9px 16px;font-size:13px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa15e"/><stop offset="1" stop-color="#ff4f12"/></linearGradient>
+  <symbol id="logo" viewBox="150 300 780 480"><clipPath id="cn"><rect x="374" y="372" width="332" height="336"/></clipPath>
+    <path clip-path="url(#cn)" d="M412 760 L412 320 L668 760 L668 320" fill="none" stroke="currentColor" stroke-width="76" stroke-miterlimit="10"/>
+    <g fill="none" stroke="url(#gn)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"><path d="M312 430 L212 540 L312 650"/><path d="M768 430 L868 540 L768 650"/></g></symbol>
+</defs></svg>
+<header><div class="ancho">
+  <a class="marca" href="#escena" aria-label="Nexo Digital, inicio"><svg><use href="#logo"/></svg>Nexo Digital</a>
+  <a class="pildora" href="#contacto">Pide tu demo</a>
+</div></header>
+
+<style>
+#escena{position:relative;height:400vh;height:400svh}
+
+.fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:none}
+.fija canvas{position:absolute;inset:0;width:100%;height:100%}
+#red{pointer-events:none} #gl{touch-action:none;cursor:grab}
+.halo{position:absolute;left:50%;top:31%;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,43,.22),rgba(80,130,255,.10) 45%,transparent 68%);pointer-events:none}
+.textos{position:absolute;left:18px;right:18px;top:57%;pointer-events:none}
+.textos > *{position:absolute;left:0;right:0;top:0}
+.portada h1{font-size:clamp(34px,10.4vw,58px);margin:10px 0 12px}
+.portada h1 em{font-style:normal;color:var(--naranja)}
+.portada p{color:#c3cad6;max-width:34em}
+.portada .fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;pointer-events:auto}
+.panel{background:var(--tarjeta);border:1px solid var(--linea);border-radius:22px;padding:18px 18px 20px;opacity:0;visibility:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.panel .mono b{display:inline-block;border:1px solid var(--linea);border-radius:999px;padding:2px 9px;margin-right:8px;color:var(--tinta);font-weight:400}
+.panel h2{font-size:clamp(21px,6vw,30px);margin:10px 0 8px}
+.panel p{color:#b6bfcc;font-size:14px}
+.panel ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.panel li{border:1px solid var(--linea);border-radius:999px;padding:4px 11px;font-size:12px;color:#d5dbe6}
+.pista{position:absolute;left:0;right:0;bottom:12px;text-align:center;pointer-events:none}
+.riel{position:absolute;right:8px;top:22%;display:grid;gap:8px;opacity:0;pointer-events:none}
+.riel i{display:block;width:3px;height:22px;border-radius:3px;background:rgba(255,255,255,.16)} .riel i.on{background:var(--naranja)}
+@media (min-width:860px){
+  .halo{left:72%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px}
+  .textos{left:max(18px,calc(50vw - 522px));right:auto;width:min(480px,44vw);top:27%}
+  .riel{right:22px;top:40%}
+}
+</style>
+<section id="escena" aria-label="Presentación">
+  <div class="fija">
+    <canvas id="red" aria-hidden="true"></canvas>
+    <div class="halo" id="halo"></div>
+    <canvas id="gl" role="img" aria-label="Teléfono en 3D que muestra una tienda online. Arrástralo para girarlo."></canvas>
+    <div class="textos">
+      <div class="portada" id="portada">
+        <span class="mono">Páginas web · Tiendas online · Sistemas</span>
+        <h1>Tu negocio,<br>vendiendo <em>solo.</em></h1>
+        <p>Diseñamos páginas, tiendas y sistemas para negocios. Tus clientes ven, eligen y pagan; el pedido te llega listo al WhatsApp.</p>
+        <div class="fila"><a class="pildora" href="#contacto">Pide tu demo gratis</a><a class="pildora fina" href="#planes">Ver planes</a></div>
+      </div>
+      <article class="panel" id="p1"><span class="mono"><b>01</b>Páginas web</span><h2>Que te encuentren y confíen en ti.</h2><p>Tu negocio explicado en un solo enlace: qué vendes, precios, ubicación y cómo escribirte.</p><ul><li>Diseño con tu marca</li><li>Hecha para el teléfono</li></ul></article>
+      <article class="panel" id="p2"><span class="mono"><b>02</b>Tiendas online</span><h2>Eligen, pagan y el pedido te llega.</h2><p>Catálogo con carrito y el pedido armado en tu WhatsApp, sin responder lo mismo veinte veces.</p><ul><li>Pago Móvil</li><li>Zelle</li><li>Binance</li><li>Efectivo</li></ul></article>
+      <article class="panel" id="p3"><span class="mono"><b>03</b>Sistemas de ventas</span><h2>Tus cuentas, claras todos los días.</h2><p>Registra cada venta, controla el inventario y mira cuánto ganaste hoy.</p><ul><li>Ventas</li><li>Inventario</li><li>Ganancias</li></ul></article>
+    </div>
+    <div class="riel" id="riel" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="pista mono" id="pista">Arrastra el teléfono · desliza para seguir</div>
+  </div>
+</section>
+
+<style>
+section.bloque{padding:64px 0 10px}
+section.bloque h2{font-size:clamp(26px,7vw,40px);margin:10px 0 22px}
+.planes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:24px;background:var(--tarjeta);padding:22px 20px 20px}
+.plan.top{border-color:rgba(255,106,43,.7);box-shadow:0 20px 60px rgba(255,106,43,.14)}
+.plan em{position:absolute;left:18px;top:-10px;font-style:normal;background:var(--naranja);color:#fff;border-radius:999px;padding:3px 10px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em}
+.plan h3{font-size:19px;margin-top:6px}
+.plan .para{color:var(--suave);font-size:13.5px;margin-top:4px}
+.plan .oferta{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--suave)}
+.plan .oferta b{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--naranja);border:1px solid var(--naranja);border-radius:999px;padding:2px 8px}
+.plan .oferta s{font-size:17px;color:#aab3c2;text-decoration-color:var(--naranja);text-decoration-thickness:2px}
+.plan .precio{display:flex;align-items:baseline;gap:8px;margin:4px 0 14px}
+.plan .precio span{color:var(--suave);font-size:13px} .plan .precio span.num{font-size:46px;color:var(--tinta)}
+.plan ul{list-style:none;display:grid;gap:9px;margin-bottom:20px;flex:1}
+.plan li{display:flex;gap:10px;font-size:14px;color:#d5dbe6} .plan li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--naranja);margin-top:7px}
+.plan .pildora{text-align:center}
+.extra{margin-top:14px;border:1px dashed rgba(255,255,255,.22);border-radius:22px;padding:18px 20px}
+.extra h3{font-size:17px;margin:6px 0 4px} .extra p{color:#b6bfcc;font-size:14px;max-width:56ch}
+.nota{color:var(--suave);font-size:12.5px;margin-top:14px}
+</style>
+<section class="bloque" id="planes"><div class="ancho">
+  <span class="mono">04 · Planes</span>
+  <h2>Elige por dónde<br>empezar.</h2>
+  <div class="planes" id="lista-planes"></div>
+  <div class="extra"><div><span class="mono">Opcional</span><h3>Mantenimiento · $10 al mes</h3><p>Cambios de precios, productos nuevos y ajustes cuando los necesites. Sin contrato: lo cancelas cuando quieras.</p></div></div>
+  <p class="nota">Precios de lanzamiento para nuestros primeros clientes; después vuelven al precio regular. Precios en dólares. Las fotos de tus productos las pones tú. El dominio propio es opcional y se paga aparte (unos $10 a $15 al año).</p>
+</div></section>
+
+<style>
+.pasos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:paso}
+.paso{border:1px solid var(--linea);border-radius:22px;padding:20px;background:var(--tarjeta);counter-increment:paso}
+.paso::before{content:counter(paso);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--naranja);font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;margin-bottom:14px}
+.paso h3{font-size:18px;margin-bottom:6px} .paso p{color:#b6bfcc;font-size:14px}
+details{border-bottom:1px solid var(--linea)} summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0;font-size:16px;cursor:pointer}
+summary::-webkit-details-marker{display:none} summary::after{content:"+";font-size:22px;color:var(--suave)} details[open] summary::after{content:"–"}
+details p{color:#b6bfcc;padding:0 0 16px;max-width:60ch}
+.cierre{margin:70px 0 0;border:1px solid var(--linea);border-radius:28px;padding:34px 22px;text-align:center;background:radial-gradient(600px 300px at 50% 0,rgba(255,106,43,.2),transparent 70%),var(--tarjeta)}
+.cierre h2{margin:10px 0 10px} .cierre p{color:#c3cad6;max-width:32em;margin:0 auto 20px}
+.cierre .fila{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+footer{padding:36px 0 110px;color:var(--suave);font-size:12.5px;text-align:center}
+#barra{position:fixed;left:10px;right:10px;bottom:10px;z-index:45;max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(16,21,33,.93);border:1px solid var(--linea);border-radius:999px;padding:7px 7px 7px 20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transform:translateY(90px);pointer-events:none}
+#barra div{font-size:12px;color:var(--suave);line-height:1.25;white-space:nowrap} #barra div b{display:block;color:var(--tinta);font-family:Unbounded,sans-serif;font-weight:500;font-size:13.5px}
+#barra .pildora{padding:11px 18px;font-size:13.5px}
+</style>
+<section class="bloque" id="proceso"><div class="ancho">
+  <span class="mono">05 · Cómo trabajamos</span>
+  <h2>Tu página en<br>tres pasos.</h2>
+  <div class="pasos">
+    <div class="paso"><h3>Nos escribes</h3><p>Nos cuentas qué vendes y nos pasas tus productos, precios y logo.</p></div>
+    <div class="paso"><h3>Demo gratis</h3><p>Te mostramos cómo quedaría tu página antes de que decidas nada.</p></div>
+    <div class="paso"><h3>La publicamos</h3><p>Ajustamos los detalles y queda lista para recibir pedidos.</p></div>
+  </div>
+</div></section>
+
+<section class="bloque" id="preguntas"><div class="ancho">
+  <span class="mono">06 · Preguntas</span>
+  <h2>Preguntas<br>frecuentes</h2>
+  <details><summary>¿En cuánto tiempo está lista mi página?</summary><p>Entre 3 y 5 días, contados desde que nos envías todos tus datos: productos, precios, fotos y formas de pago.</p></details>
+  <details><summary>¿Necesito comprar un dominio?</summary><p>No. Tu página queda en un enlace gratis. Si quieres una dirección propia, como tunegocio.com, se compra aparte.</p></details>
+  <details><summary>¿La página cobra sola?</summary><p>No. La página muestra tus datos de pago y te envía el pedido por WhatsApp; tú confirmas que el pago llegó.</p></details>
+  <details><summary>¿Y si después quiero cambiar algo?</summary><p>Cada plan incluye 2 rondas de cambios antes de publicar. Después, los cambios de precios o productos entran en el mantenimiento de $10 al mes, o se cotizan por separado.</p></details>
+
+  <div class="cierre" id="contacto">
+    <span class="mono">Sin compromiso</span>
+    <h2>Pide tu demo gratis.</h2>
+    <p>Escríbenos la palabra DEMO y te mostramos cómo se vería tu negocio en línea.</p>
+    <div class="fila" id="botones-contacto"></div>
+  </div>
+</div></section>
+
+<footer><div class="ancho">Nexo Digital · Páginas web, tiendas online y sistemas de ventas · <span id="pie-ig"></span></div></footer>
+<div id="barra"><div><b>Demo gratis</b>Sin compromiso</div><a class="pildora" href="#contacto">Escríbenos</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ DATOS: esto es lo que se edita ============ */
+const CONTACTO = { instagram: "nexo.digital.vzl", whatsapp: "" };   // whatsapp: con código de país, sin + ni espacios. Vacío = no se muestra el botón.
+const PLANES = [
+  { nombre: "Página web", para: "Para que te encuentren", precio: "$80", antes: "$100", unidad: "pago único",
+    incluye: ["Página de una sola pantalla con tu marca", "Catálogo de hasta 20 productos con precios", "Botón directo a tu WhatsApp", "Enlace gratis para compartir", "2 rondas de cambios"] },
+  { nombre: "Tienda online", para: "Para vender sin responder cada mensaje", precio: "$180", antes: "$250", unidad: "pago único", destacado: "MÁS PEDIDO",
+    incluye: ["Todo lo de la página web", "Catálogo de hasta 60 productos", "Carrito de compras", "Pago Móvil, Zelle, Binance o efectivo", "Tasa del día automática", "Pedido armado en tu WhatsApp"] },
+  { nombre: "Sistema de ventas", para: "Para llevar tus cuentas claras", precio: "$350", antes: "$450", unidad: "desde · se cotiza",
+    incluye: ["Registro de cada venta", "Inventario que se descuenta solo", "Ganancias del día y del mes", "Primero vemos cómo trabajas y te cotizamos"] }
+];
+/* ========================================================= */
+const $ = id => document.getElementById(id);
+const enlaceIG = "https://ig.me/m/" + CONTACTO.instagram;
+$("lista-planes").innerHTML = PLANES.map(p => `<article class="plan${p.destacado ? " top" : ""}">${p.destacado ? `<em>${p.destacado}</em>` : ""}
+  <h3>${p.nombre}</h3><p class="para">${p.para}</p><p class="oferta"><b>Lanzamiento</b><s>${p.antes}</s><span>precio regular</span></p><div class="precio"><span class="num">${p.precio}</span><span>${p.unidad}</span></div>
+  <ul>${p.incluye.map(i => `<li>${i}</li>`).join("")}</ul>
+  <a class="pildora ${p.destacado ? "" : "clara"}" href="${enlaceIG}" target="_blank" rel="noopener">Quiero este plan</a></article>`).join("");
+$("botones-contacto").innerHTML = `<a class="pildora" href="${enlaceIG}" target="_blank" rel="noopener">Escribir por Instagram</a>` +
+  (CONTACTO.whatsapp ? `<a class="pildora clara" href="https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent("Hola, quiero una DEMO para mi negocio.")}" target="_blank" rel="noopener">Escribir por WhatsApp</a>` : "") +
+  `<a class="pildora fina" href="https://instagram.com/${CONTACTO.instagram}" target="_blank" rel="noopener">@${CONTACTO.instagram}</a>`;
+$("pie-ig").textContent = "@" + CONTACTO.instagram;
+
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), suave = x => x * x * (3 - 2 * x), mezcla = (a, b, k) => a + (b - a) * k;
+const escena = $("escena"), fija = escena.querySelector(".fija");
+let VW = 0, VH = 0, ancho = false;
+
+/* ---------- Fondo: red de puntos conectados ---------- */
+let sem = 21; const azar = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+const nodos = Array.from({ length: 46 }, () => ({ x: azar(), y: azar(), fx: azar() * 6.28, fy: azar() * 6.28, v: .15 + azar() * .25 }));
+const red = $("red"), gr = red.getContext("2d");
+function pintaRed(t){
+  gr.clearRect(0, 0, red.width, red.height); const W = red.width, H = red.height, pts = nodos.map(n => [ (n.x + Math.sin(t * n.v + n.fx) * .035) * W, (n.y + Math.cos(t * n.v + n.fy) * .035) * H ]);
+  const lim = Math.min(W, H) * .24;
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++){ const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
+    if (d < lim){ gr.strokeStyle = `rgba(124,170,255,${(1 - d / lim) * .16})`; gr.lineWidth = 1.2; gr.beginPath(); gr.moveTo(pts[i][0], pts[i][1]); gr.lineTo(pts[j][0], pts[j][1]); gr.stroke(); } }
+  pts.forEach((p, i) => { gr.fillStyle = i % 7 === 0 ? "rgba(255,120,60,.75)" : "rgba(150,190,255,.45)"; gr.beginPath(); gr.arc(p[0], p[1], i % 7 === 0 ? 3 : 2, 0, 6.3); gr.fill(); });
+}
+
+/* ---------- Pantalla del teléfono: se dibuja en un lienzo y se pega como textura ---------- */
+const pant = document.createElement("canvas"); pant.width = 540; pant.height = 1166; const g = pant.getContext("2d");
+const caja = (x, y, w, h, r, color) => { g.fillStyle = color; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
+const texto = (s, x, y, tam, color, peso = 600, fam = "Inter", al = "left") => { g.font = `${peso} ${tam}px ${fam}, sans-serif`; g.fillStyle = color; g.textAlign = al; g.fillText(s, x, y); };
+const PRODUCTOS = [["Franela", "$12", "#ff6a2b"], ["Gorra", "$9", "#3f6096"], ["Bolso", "$15", "#f2b632"], ["Termo", "$14", "#2a9d8f"], ["Taza", "$8", "#5fa8d3"], ["Sudadera", "$25", "#13233c"]];
+function barraSuperior(titulo){ caja(0, 0, 540, 1166, 0, "#f6f1e8"); caja(0, 0, 540, 118, 0, "#13233c"); texto(titulo, 34, 80, 30, "#fff", 700, "Unbounded"); caja(430, 44, 76, 46, 23, "#ff6a2b"); texto("≡", 468, 78, 30, "#fff", 700, "Inter", "center"); }
+function pantallaWeb(t){
+  barraSuperior("Tu negocio"); const y = -((t * 26) % 260);
+  caja(34, 150 + y, 472, 300, 30, "#13233c"); texto("Bienvenidos", 64, 250 + y, 40, "#fff", 700, "Unbounded"); texto("Lo mejor para ti, a un toque.", 64, 300 + y, 24, "#c8d2e4", 400);
+  caja(64, 340 + y, 220, 68, 34, "#ff6a2b"); texto("Ver catálogo", 174, 384 + y, 24, "#fff", 600, "Inter", "center");
+  ["Quiénes somos", "Dónde estamos", "Horario", "Escríbenos", "Opiniones"].forEach((s, i) => { const yy = 490 + i * 150 + y; caja(34, yy, 472, 126, 26, "#fff"); caja(58, yy + 24, 78, 78, 20, i % 2 ? "#ffe3d3" : "#dfe9f7"); texto(s, 162, yy + 62, 28, "#13233c", 600); caja(162, yy + 82, 240, 12, 6, "#dfe3ea"); });
+}
+function pantallaTienda(t){
+  barraSuperior("Tu tienda"); texto("Lo más pedido", 34, 176, 28, "#13233c", 700, "Unbounded");
+  const n = 1 + Math.floor(t / 1.6) % 4, activo = Math.floor(t / 1.6) % 6, pulso = (t / 1.6) % 1;
+  PRODUCTOS.forEach(([nom, pre, col], i) => { const x = 34 + (i % 2) * 244, y = 206 + Math.floor(i / 2) * 262; caja(x, y, 228, 244, 26, "#fff"); caja(x + 14, y + 14, 200, 140, 20, col);
+    texto(nom, x + 16, y + 190, 24, "#13233c", 600); texto(pre, x + 16, y + 224, 26, "#e24c12", 700, "Unbounded");
+    const sel = i === activo && pulso < .45; caja(x + 164, y + 180, 50, 50, 25, sel ? "#35b37e" : "#ff6a2b"); texto(sel ? "✓" : "+", x + 189, y + 216, 30, "#fff", 700, "Inter", "center"); });
+  caja(26, 1030, 488, 100, 50, "#ff6a2b"); caja(46, 1052, 56, 56, 28, "#fff"); texto(String(n), 74, 1091, 28, "#ff6a2b", 700, "Inter", "center");
+  texto("Ver mi carrito", 122, 1092, 28, "#fff", 600); texto("$" + (n * 12 + 1) + ".00", 494, 1092, 26, "#fff", 700, "Unbounded", "right");
+}
+function pantallaSistema(t){
+  barraSuperior("Ventas de hoy"); const k = cl((t % 6) / 1.6), total = 186 * suave(k);
+  caja(34, 150, 472, 330, 30, "#fff"); texto("GANANCIAS DE HOY", 62, 200, 20, "#6c7a90", 600); texto("$" + total.toFixed(2), 62, 268, 52, "#22a06b", 700, "Unbounded");
+  [38, 62, 48, 78, 66, 100].forEach((h, i) => { const hh = h * 1.5 * suave(cl(k * 1.6 - i * .1)); caja(64 + i * 72, 450 - hh, 48, hh, 10, i === 5 ? "#22a06b" : "#b8c7de"); });
+  texto("ÚLTIMAS VENTAS", 34, 540, 20, "#6c7a90", 600);
+  [["Franela básica", "$12.00"], ["Gorra clásica", "$9.00"], ["Taza × 3", "$24.00"]].forEach(([a, b], i) => { const y = 566 + i * 104; caja(34, y, 472, 88, 22, i === 0 ? "#e4f7ee" : "#fff"); texto(a, 62, y + 54, 26, "#13233c", 600); texto(b, 478, y + 54, 24, "#13233c", 700, "Unbounded", "right"); });
+  caja(34, 900, 472, 190, 30, "#fff"); texto("INVENTARIO · FRANELA", 62, 950, 20, "#6c7a90", 600); texto("11", 62, 1030, 60, "#13233c", 700, "Unbounded"); texto("unidades", 150, 1028, 24, "#6c7a90", 400);
+  caja(62, 1050, 416, 18, 9, "#dfe6f1"); caja(62, 1050, 416 * .55, 18, 9, "#ff6a2b");
+}
+const PANTALLAS = [pantallaTienda, pantallaWeb, pantallaTienda, pantallaSistema];
+
+/* ---------- Teléfono 3D ---------- */
+const lienzo = $("gl"); let motor = null, mundo, camara, telefono, texPantalla;
+function redondo(w, h, r){ const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
+function armar(){
+  if (!window.THREE) return false;
+  try { motor = new THREE.WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true }); } catch (err) { return false; }
+  motor.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); motor.outputEncoding = THREE.sRGBEncoding;
+  mundo = new THREE.Scene(); camara = new THREE.PerspectiveCamera(30, 1, .1, 50); camara.position.set(0, 0, 9);
+  telefono = new THREE.Group(); mundo.add(telefono);
+  const metal = new THREE.MeshStandardMaterial({ color: 0x4a4f5c, metalness: .92, roughness: .34 });
+  const cuerpo = new THREE.Mesh(new THREE.ExtrudeGeometry(redondo(1.5, 3.1, .25), { depth: .12, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 5, curveSegments: 18 }), metal); cuerpo.geometry.center(); telefono.add(cuerpo);
+  const gp = new THREE.ShapeGeometry(redondo(1.45, 3.05, .225), 18), pos = gp.attributes.position, uv = gp.attributes.uv; for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / 1.45 + .5, pos.getY(i) / 3.05 + .5);
+  texPantalla = new THREE.CanvasTexture(pant); texPantalla.encoding = THREE.sRGBEncoding; texPantalla.anisotropy = 4;
+  const pantalla = new THREE.Mesh(gp, new THREE.MeshBasicMaterial({ map: texPantalla })); pantalla.position.z = .093; telefono.add(pantalla);
+  // parte de atrás: logo y cámaras
+  const lg = document.createElement("canvas"); lg.width = 512; lg.height = 320; const c = lg.getContext("2d"); c.lineJoin = "round"; c.lineCap = "round";
+  c.strokeStyle = "#fff"; c.lineWidth = 46; c.beginPath(); c.moveTo(196, 236); c.lineTo(196, 84); c.lineTo(316, 236); c.lineTo(316, 84); c.stroke();
+  c.strokeStyle = "#ff6a2b"; c.lineWidth = 30; c.beginPath(); c.moveTo(126, 96); c.lineTo(62, 160); c.lineTo(126, 224); c.moveTo(386, 96); c.lineTo(450, 160); c.lineTo(386, 224); c.stroke();
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(.78, .49), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(lg), transparent: true })); logo.position.set(0, -.1, -.096); logo.rotation.y = Math.PI; telefono.add(logo);
+  const tapa = new THREE.Mesh(new THREE.ShapeGeometry(redondo(1.44, 3.04, .22), 18), new THREE.MeshStandardMaterial({ color: 0x1a1f2b, metalness: .6, roughness: .45 })); tapa.position.z = -.0925; tapa.rotation.y = Math.PI; telefono.add(tapa);
+  const visor = new THREE.Mesh(new THREE.ExtrudeGeometry(redondo(1.16, .34, .17), { depth: .03, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 3 }), new THREE.MeshStandardMaterial({ color: 0x0b0e15, metalness: .95, roughness: .2 }));
+  visor.geometry.center(); visor.position.set(0, 1.14, -.11); telefono.add(visor);
+  const lente = new THREE.MeshStandardMaterial({ color: 0x1b2c4d, metalness: 1, roughness: .1 });
+  [-.36, 0, .36].forEach(x => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.095, .095, .03, 28), lente); l.rotation.x = Math.PI / 2; l.position.set(x, 1.14, -.135); telefono.add(l); });
+  mundo.add(new THREE.AmbientLight(0x9fb4d8, .7));
+  const l1 = new THREE.DirectionalLight(0xffffff, 1.3); l1.position.set(-3, 4, 5); mundo.add(l1);
+  const l2 = new THREE.DirectionalLight(0xff7a3c, 2.2); l2.position.set(-5, 1, -3); mundo.add(l2);
+  const l3 = new THREE.DirectionalLight(0x6fb4ff, 2.2); l3.position.set(5, 2, -3); mundo.add(l3);
+  return true;
+}
+const hay3d = armar();
+function medir(){ VW = fija.clientWidth; VH = fija.clientHeight; ancho = VW >= 860; red.width = VW; red.height = VH; if (hay3d){ motor.setSize(VW, VH, false); camara.aspect = VW / VH; camara.updateProjectionMatrix(); } }
+medir(); addEventListener("resize", medir);
+
+/* giro con el dedo o el ratón: arrastre horizontal con inercia */
+let giroUsuario = 0, velocidad = 0, arrastrando = false, ultimoX = 0;
+lienzo.addEventListener("pointerdown", e => { arrastrando = true; ultimoX = e.clientX; velocidad = 0; try { lienzo.setPointerCapture(e.pointerId); } catch (err) {} lienzo.style.cursor = "grabbing"; });
+lienzo.addEventListener("pointermove", e => { if (!arrastrando) return; const dx = e.clientX - ultimoX; ultimoX = e.clientX; giroUsuario += dx * .012; velocidad = dx * .012; });
+const suelta = () => { arrastrando = false; lienzo.style.cursor = "grab"; }; lienzo.addEventListener("pointerup", suelta); lienzo.addEventListener("pointercancel", suelta);
+window.giraA = a => { giroUsuario = a; velocidad = 0; };
+
+/* ---------- Escena: todo depende de cuánto se ha deslizado (s) y del tiempo (t) ---------- */
+const CLAVES = [ { s:0, a:-.35, x:0 }, { s:1, a:.38, x:.04 }, { s:2, a:-.3, x:-.04 }, { s:3, a:.32, x:.04 } ];
+function clave(s){ let i = 0; while (i < CLAVES.length - 2 && s > CLAVES[i + 1].s) i++; const a = CLAVES[i], b = CLAVES[i + 1], k = suave(cl((s - a.s) / (b.s - a.s))); return { a: mezcla(a.a, b.a, k), x: mezcla(a.x, b.x, k) }; }
+const paneles = [1, 2, 3].map(k => $("p" + k)), rieles = [...$("riel").children], quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function dibuja(t){
+  if (quieto) t = 0;
+  const s = cl((scrollY - escena.offsetTop) / VH, 0, 3), c = clave(s), fuera = scrollY > escena.offsetTop + escena.offsetHeight;
+  if (!arrastrando){ giroUsuario += velocidad; velocidad *= .94; }
+  if (!fuera){
+    pintaRed(t);
+    if (hay3d){
+      PANTALLAS[Math.round(cl(s, 0, 3))](t); texPantalla.needsUpdate = true;
+      const e = ancho ? 1.0 : .76;
+      telefono.scale.setScalar(e); telefono.position.set((ancho ? camara.aspect * 1.05 : 0) + c.x, (ancho ? 0 : .98) + Math.sin(t * 1.1) * .03, 0);
+      telefono.rotation.set(Math.sin(t * .7) * .05 - .04, c.a + Math.sin(t * .8) * .12 + giroUsuario, Math.sin(t * .5) * .02);
+      motor.render(mundo, camara);
+    }
+    $("halo").style.opacity = .8 + .2 * Math.sin(t * 1.1);
+    const kp = cl(1 - s * 2.4); $("portada").style.opacity = kp; $("portada").style.transform = `translateY(${-s * 90}px)`; $("portada").style.visibility = kp > 0 ? "visible" : "hidden";
+    $("pista").style.opacity = hay3d ? kp * (.55 + .45 * Math.sin(t * 3)) : 0;
+    paneles.forEach((p, i) => { const d = s - (i + 1), o = i === 2 ? cl(1 + d * 2.6) : cl(1 - Math.abs(d) * 2.6); p.style.opacity = o; p.style.transform = `translateY(${cl(-d, -1, 1) * 46}px)`; p.style.visibility = o > 0 ? "visible" : "hidden"; });
+    $("riel").style.opacity = cl((s - .55) * 4); rieles.forEach((r, i) => r.classList.toggle("on", Math.round(cl(s, 1, 3)) === i + 1));
+  }
+  const kb = suave(cl((s - .45) * 3.2)), b = $("barra"); b.style.opacity = kb; b.style.transform = `translateY(${(1 - kb) * 90}px)`; b.style.pointerEvents = kb > .5 ? "auto" : "none";
+}
+/* ---------- Frenado: dentro de la presentación se avanza de parada en parada, con un cambio lento ---------- */
+const DURACION = 1250;                                   // milisegundos que tarda el cambio de una parada a otra
+const finEscena = () => escena.offsetTop + escena.offsetHeight, PARADAS = 4;   // 0 a 3 dentro de la escena; la 4 es el inicio de los planes
+let animando = false;
+function irA(destino, dur = DURACION){
+  const desde = scrollY, t0 = performance.now(); if (quieto) dur = 0; animando = true;
+  (function paso(ahora){ const k = dur ? cl((ahora - t0) / dur) : 1, e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    scrollTo({ top: desde + (destino - desde) * e, behavior: "instant" }); if (k < 1) requestAnimationFrame(paso); else animando = false; })(t0);
+}
+const paradaActual = () => (scrollY - escena.offsetTop) / VH;
+function avanza(dir){ if (animando) return; irA(escena.offsetTop + cl(Math.round(paradaActual()) + dir, 0, PARADAS) * VH); }
+const enEscena = () => scrollY < finEscena() - 2;
+addEventListener("wheel", e => {                         // ratón o panel táctil: un gesto = una parada
+  if (e.ctrlKey || !(enEscena() || (scrollY <= finEscena() + 2 && e.deltaY < 0))) return;
+  e.preventDefault(); if (!animando && Math.abs(e.deltaY) >= 4) avanza(e.deltaY > 0 ? 1 : -1);
+}, { passive: false });
+let toqueY = null, toqueX = 0;                           // dedo: deslizar hacia arriba o abajo = una parada
+fija.addEventListener("touchstart", e => { toqueY = e.touches[0].clientY; toqueX = e.touches[0].clientX; }, { passive: true });
+fija.addEventListener("touchmove", e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+fija.addEventListener("touchend", e => { if (toqueY === null) return; const t = e.changedTouches[0], dy = t.clientY - toqueY, dx = t.clientX - toqueX; toqueY = null;
+  if (Math.abs(dy) > 34 && Math.abs(dy) > Math.abs(dx) * 1.2) avanza(dy < 0 ? 1 : -1); });
+addEventListener("keydown", e => { if (!enEscena() || e.target.closest("input,textarea")) return;
+  const d = { ArrowDown: 1, PageDown: 1, " ": 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (d){ e.preventDefault(); avanza(d); } });
+let reposo = 0;                                          // si queda a medias entre dos paradas, se acomoda sola
+addEventListener("scroll", () => { clearTimeout(reposo); reposo = setTimeout(() => { if (animando || scrollY >= finEscena() - 2) return;
+  const p = paradaActual(), cerca = Math.round(p); if (Math.abs(p - cerca) * VH > 3) irA(escena.offsetTop + cerca * VH, 500); }, 160); }, { passive: true });
+
+let manual = false; window.tick = t => { manual = true; dibuja(t); };
+(function bucle(ms){ if (!manual) dibuja((ms || 0) / 1000); requestAnimationFrame(bucle); })();
+</script>
+</body>
+</html>
