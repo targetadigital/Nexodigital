@@ -152,7 +152,7 @@ footer{padding:36px 0 110px;color:var(--suave);font-size:12.5px;text-align:cente
 <section class="bloque" id="preguntas"><div class="ancho">
   <span class="mono">06 · Preguntas</span>
   <h2>Preguntas<br>frecuentes</h2>
-  <details><summary>¿En cuánto tiempo está lista mi página?</summary><p>Entre 3 y 5 días, contados desde que nos envías todos tus datos: productos, precios, fotos y formas de pago.</p></details>
+  <details><summary>¿En cuánto tiempo está lista mi página?</summary><p>Depende del plan que elijas. Una página web o una tienda online está lista entre 3 y 5 días, contados desde que nos envías todos tus datos. Un sistema de ventas toma más tiempo: te damos la fecha al cotizarlo.</p></details>
   <details><summary>¿Necesito comprar un dominio?</summary><p>No. Tu página queda en un enlace gratis. Si quieres una dirección propia, como tunegocio.com, se compra aparte.</p></details>
   <details><summary>¿La página cobra sola?</summary><p>No. La página muestra tus datos de pago y te envía el pedido por WhatsApp; tú confirmas que el pago llegó.</p></details>
   <details><summary>¿Y si después quiero cambiar algo?</summary><p>Cada plan incluye 2 rondas de cambios antes de publicar. Después, los cambios de precios o productos entran en el mantenimiento de $10 al mes, o se cotizan por separado.</p></details>
@@ -310,7 +310,7 @@ function dibuja(t){
   const kb = suave(cl((s - .45) * 3.2)), b = $("barra"); b.style.opacity = kb; b.style.transform = `translateY(${(1 - kb) * 90}px)`; b.style.pointerEvents = kb > .5 ? "auto" : "none";
 }
 /* ---------- Frenado: dentro de la presentación se avanza de parada en parada, con un cambio lento ---------- */
-const DURACION = 1250;                                   // milisegundos que tarda el cambio de una parada a otra
+const DURACION = 850;                                   // milisegundos que tarda el cambio de una parada a otra
 const finEscena = () => escena.offsetTop + escena.offsetHeight, PARADAS = 4;   // 0 a 3 dentro de la escena; la 4 es el inicio de los planes
 let animando = false;
 function irA(destino, dur = DURACION){
