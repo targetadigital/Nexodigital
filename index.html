@@ -168,6 +168,7 @@ section.banda{padding:110px 0 0}
 .tarjeta h3{font-weight:600;font-size:24px;letter-spacing:-.02em;margin-top:28px}
 .tarjeta p{color:var(--mute);font-size:15px;margin-top:4px}
 .tarjeta .chip{display:inline-block;margin-top:18px}
+.tarjeta .quiero{display:flex;width:100%;margin-top:16px}
 .tarjeta svg.ic{position:absolute;right:20px;top:20px;width:26px;height:26px;color:var(--ink);opacity:.9}
 .resto .tarjeta h3{font-size:20px;margin-top:18px}
 .etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
@@ -455,10 +456,10 @@ const IC = {
   resto: '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/>'
 };
 const SERVICIOS = [
-  ["web", "Páginas web", "Tu negocio en un enlace.", "Desde $80"],
-  ["tienda", "Tiendas online", "Eligen, piden y te llega al WhatsApp.", "Desde $180"],
-  ["sistema", "Sistemas", "Ventas, inventario y cobranza.", "Desde $350"],
-  ["resto", "Restaurantes", "Carta QR y pedidos a cocina.", "Desde $150"]
+  ["web", "Páginas web", "Tu negocio en un enlace.", "Desde $80", "Hola, quiero una página web para mi negocio."],
+  ["tienda", "Tiendas online", "Eligen, piden y te llega al WhatsApp.", "Desde $180", "Hola, quiero una tienda online para mi negocio."],
+  ["sistema", "Sistemas", "Ventas, inventario y cobranza.", "Desde $350", "Hola, quiero un sistema para mi negocio."],
+  ["resto", "Restaurantes", "Carta QR y pedidos a cocina.", "Desde $150", "Hola, quiero el sistema para mi restaurante."]
 ];
 const RESTO = [
   ["Carta por código QR", "Escanean y ven la carta.", `<div class="m-qr"><div class="m-cam"><svg viewBox="0 0 29 29" class="qrmini"></svg><i></i><i></i><i></i><i></i></div><p>Apunta la cámara al QR de tu mesa</p><b>Abrir la carta</b></div>`],
@@ -480,7 +481,7 @@ const PRECIOS = [
 const $ = id => document.getElementById(id);
 const enlaceIG = "https://ig.me/m/" + CONTACTO.instagram;
 const enlaceWA = t => "https://wa.me/" + CONTACTO.whatsapp + "?text=" + encodeURIComponent(t);
-$("lista-servicios").innerHTML = SERVICIOS.map(([ic, n, t, p], i) => `<div class="tarjeta"><span class="n">0${i + 1}</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${IC[ic]}</svg><h3>${n}</h3><p>${t}</p><span class="chip">${p}</span></div>`).join("");
+$("lista-servicios").innerHTML = SERVICIOS.map(([ic, n, t, p, msj], i) => `<div class="tarjeta"><span class="n">0${i + 1}</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${IC[ic]}</svg><h3>${n}</h3><p>${t}</p><span class="chip">${p}</span><a class="boton quiero" href="${enlaceWA(msj)}" target="_blank" rel="noopener">Lo quiero</a></div>`).join("");
 $("lista-resto").innerHTML = RESTO.map(([t, d, pant], i) => `<figure class="func"><div class="mini"><div class="mini-p">${pant}</div></div><figcaption><span class="n">0${i + 1}</span><b>${t}</b><span>${d}</span></figcaption></figure>`).join("");
 { const c = $("lista-resto"), paso = () => c.querySelector(".func").offsetWidth + 14;
   $("ant").addEventListener("click", () => c.scrollBy({ left: -paso(), behavior: "smooth" }));
