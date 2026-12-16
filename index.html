@@ -165,7 +165,37 @@ footer{padding:36px 0 110px;color:var(--suave);font-size:12.5px;text-align:cente
   </div>
 </div></section>
 
-<footer><div class="ancho">Nexo Digital · Páginas web, tiendas online y sistemas de ventas · <span id="pie-ig"></span></div></footer>
+<footer><div class="ancho">Nexo Digital · Páginas web, tiendas online y sistemas de ventas · <span id="pie-ig"></span> · <button type="button" class="enlace-legal" id="abrir-legal">Legal</button></div></footer>
+<style>
+.enlace-legal{background:none;border:0;padding:0;color:var(--suave);font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+#legal{margin:auto;width:min(560px,calc(100% - 24px));max-height:min(80vh,720px);border:1px solid var(--linea);border-radius:24px;background:#0e131f;color:var(--tinta);padding:26px 22px 22px;overflow:auto}
+#legal::backdrop{background:rgba(3,5,10,.72);backdrop-filter:blur(4px)}
+#legal h2{font-size:22px;margin:8px 0 6px} #legal .nota{color:var(--suave);font-size:12.5px;margin-bottom:6px}
+#legal summary{font-size:15px;padding:14px 0} #legal details p,#legal details li{color:#b6bfcc;font-size:14px} #legal details ul{padding:0 0 14px 18px} #legal details ul li{margin-bottom:4px}
+#legal .cerrar{position:sticky;top:0;float:right;width:36px;height:36px;border-radius:50%;border:1px solid var(--linea);background:#0e131f;font-size:18px;line-height:1}
+#legal .pildora{margin-top:18px}
+</style>
+<dialog id="legal" aria-labelledby="legal-titulo">
+  <button type="button" class="cerrar" aria-label="Cerrar" data-cerrar>×</button>
+  <span class="mono">Legal</span>
+  <h2 id="legal-titulo">Lo importante, corto.</h2>
+  <p class="nota">Actualizado el 16 de diciembre de 2026.</p>
+  <details><summary>Quiénes somos</summary><p>Nexo Digital hace páginas web, tiendas online y sistemas de ventas para negocios. Atendemos por WhatsApp e Instagram (<span class="legal-ig"></span>). Cualquier duda o reclamo, escríbenos por ahí.</p></details>
+  <details><summary>Tus datos</summary><ul>
+    <li>Esta página no usa cookies, formularios ni estadísticas de visitas. Si nos escribes, lo haces por WhatsApp o Instagram, que tienen sus propias políticas.</li>
+    <li>Lo que nos envías (nombre, contacto, logo, fotos, productos y precios) lo usamos solo para hacer tu demo y tu página. No lo vendemos ni lo compartimos.</li>
+    <li>Si no contratas, o cuando lo pidas, borramos tus datos y tu demo.</li>
+  </ul></details>
+  <details><summary>Condiciones del servicio</summary><ul>
+    <li>La demo es gratis y sin compromiso. Los precios son en dólares y pueden cambiar; vale el que te confirmemos por escrito.</li>
+    <li>Se paga antes de publicar. El plazo cuenta desde que nos envías todos tus datos.</li>
+    <li>Cada plan incluye 2 rondas de cambios. Después, los cambios entran en el mantenimiento opcional o se cotizan aparte.</li>
+    <li>Tu marca, fotos, textos y productos son tuyos. Tú respondes por tener permiso para usarlos y por lo que vendes; no hacemos tiendas de imitaciones.</li>
+    <li>La página no cobra sola: muestra tus datos de pago y el pedido te llega por WhatsApp. Confirmar pagos, entregas y cambios con tus clientes es tarea de tu negocio.</li>
+    <li>Si compras un dominio propio, queda a tu nombre y su renovación anual la pagas tú.</li>
+  </ul></details>
+  <button type="button" class="pildora clara" data-cerrar>Entendido</button>
+</dialog>
 <div id="barra"><div><b>Demo gratis</b>Sin compromiso</div><a class="pildora" href="#contacto">Escríbenos</a></div>
 
 <style>
@@ -226,6 +256,10 @@ $("botones-contacto").innerHTML =
   `<a class="pildora ${CONTACTO.whatsapp ? "clara" : ""}" href="${enlaceIG}" target="_blank" rel="noopener">Escribir por Instagram</a>` +
   `<a class="pildora fina" href="https://instagram.com/${CONTACTO.instagram}" target="_blank" rel="noopener">@${CONTACTO.instagram}</a>`;
 $("pie-ig").textContent = "@" + CONTACTO.instagram;
+const legal = $("legal");
+document.querySelectorAll(".legal-ig").forEach(e => e.textContent = "@" + CONTACTO.instagram);
+$("abrir-legal").addEventListener("click", () => legal.showModal ? legal.showModal() : legal.setAttribute("open", ""));
+legal.addEventListener("click", e => { if (e.target === legal || e.target.closest("[data-cerrar]")) legal.close ? legal.close() : legal.removeAttribute("open"); });
 
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), suave = x => x * x * (3 - 2 * x), mezcla = (a, b, k) => a + (b - a) * k;
 const escena = $("escena"), fija = escena.querySelector(".fija");
